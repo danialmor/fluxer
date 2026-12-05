@@ -1,3 +1,11 @@
+# VERTEX Messenger
+
+Independent VERTEX-branded Fluxer fork. See [VERTEX deployment and centralized branding](vertex/README.md).
+
+---
+
+## Upstream Fluxer documentation
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./fluxer_static/marketing/branding/logo-white.svg">
