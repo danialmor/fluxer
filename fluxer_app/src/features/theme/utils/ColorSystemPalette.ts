@@ -49,13 +49,13 @@ interface ThemePalette {
 }
 
 export const COLOR_FAMILIES: Record<string, ColorFamily> = {
-	neutralDark: {hue: 258, saturation: 10, useSaturationFactor: true},
+	neutralDark: {hue: 218, saturation: 30, useSaturationFactor: true},
 	neutralLight: {hue: 220, saturation: 10, useSaturationFactor: true},
-	brand: {hue: 242, saturation: 70, useSaturationFactor: true},
+	brand: {hue: 217, saturation: 85, useSaturationFactor: true},
 	link: {hue: 198, saturation: 92, useSaturationFactor: true},
 	accentPurple: {hue: 278, saturation: 85, useSaturationFactor: true},
 	statusOnline: {hue: 152, saturation: 72, useSaturationFactor: true},
-	legacyDark: {hue: 220, saturation: 13, useSaturationFactor: true},
+	legacyDark: {hue: 218, saturation: 27, useSaturationFactor: true},
 	legacyLink: {hue: 210, saturation: 100, useSaturationFactor: true},
 	legacyAccentPurple: {hue: 270, saturation: 80, useSaturationFactor: true},
 	legacyStatusOnline: {hue: 142, saturation: 76, useSaturationFactor: true},
@@ -70,7 +70,7 @@ export const COLOR_FAMILIES: Record<string, ColorFamily> = {
 export const COLOR_SCALES: Record<string, Scale> = {
 	darkSurface: {
 		family: 'neutralDark',
-		range: [5, 24],
+		range: [14, 28],
 		curve: 'easeOut',
 		stops: [
 			{name: '--background-primary', position: 0},
@@ -88,7 +88,7 @@ export const COLOR_SCALES: Record<string, Scale> = {
 	},
 	coalSurface: {
 		family: 'neutralDark',
-		range: [1, 12],
+		range: [12, 23],
 		curve: 'easeOut',
 		stops: [
 			{name: '--background-primary', position: 0},
@@ -153,7 +153,7 @@ export const COLOR_SCALES: Record<string, Scale> = {
 	},
 	legacyDarkSurface: {
 		family: 'legacyDark',
-		range: [5, 26],
+		range: [14, 29],
 		curve: 'easeOut',
 		stops: [
 			{name: '--background-primary', position: 0},
