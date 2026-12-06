@@ -5,6 +5,7 @@ import pathlib
 import urllib.request
 import sys
 import re
+import hashlib
 
 if len(sys.argv) != 3:
     raise SystemExit("Usage: python prepare.py <hostname-or-IPv4> <new-directory>")
@@ -13,10 +14,14 @@ if domain == "chat.example.com" or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*"
     raise SystemExit("Supply your real hostname or IPv4 address, without a scheme")
 target = pathlib.Path(sys.argv[2])
 target.mkdir(parents=True, exist_ok=False)
-base = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-release%402026.1204.133614/"
+base = "https://github.com/fluxerapp/fluxer/releases/download/fluxer-release%402026.1205.194543/"
+digests = {"compose.yaml": "a35fd5f83f4e7cb94e4263751756368ef6f7507dcaee5608c54a2494e8b24267", "fluxer.env": "db0d299c1a4761501b6ca7179c19be52c0f0fae9eb0959e86a458f3b6522de52"}
 for filename in ("compose.yaml", "fluxer.env"):
     with urllib.request.urlopen(base + filename, timeout=60) as response:
-        data = response.read().decode("utf-8")
+        raw = response.read()
+        if hashlib.sha256(raw).hexdigest() != digests[filename]:
+            raise SystemExit("Release asset checksum mismatch: " + filename)
+        data = raw.decode("utf-8")
     if filename == "fluxer.env":
         data, count = re.subn(r"(?m)^FLUXER_DOMAIN=.*$", "FLUXER_DOMAIN=" + domain, data)
         if count != 1:
