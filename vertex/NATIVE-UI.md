@@ -1,7 +1,5 @@
-# VERTEX Messenger 2.0 — native client development
+# VERTEX Messenger — stock Fluxer interface
 
-This branch retains Fluxer's original React client, routes, settings, message composer, channels, guilds and call components. Only the source palette is adjusted: soft navy dark/coal surfaces, saturated blue default accent, existing semantic status families. Light surfaces remain unchanged. Runtime branding uses vertex-brand.json and rexctl; an instance accent may override the default blue.
+Owner decision: preserve the original Fluxer UI, palette, layout, menus and functionality. No custom UI or palette changes. Only the instance name and supported logo assets are set through the native runtime branding mechanism. The official release container can be used without compiling a custom client. This does not change all upstream legal attribution or desktop package identifiers.
 
-Build on a Docker host with `make image IMAGE=vertex-messenger:2.0-dev` following upstream build instructions. This is untested development source. Use a separate test instance and volume. The official container does not contain these modifications; use the custom image after testing. Verify native login, messages, channels, calls and light/dark/mobile views before configuring the VERTEX endpoint. Do not overwrite existing data or publish credentials.
-
-Previous simulator is preserved in VERTEX branch archive/messenger-v1.3.0. Native client is not deployed yet.
+Deploy the official pinned release using vertex/deploy/prepare.py and the operator guide; configure a fresh test instance, apply vertex/branding/apply.py, verify sign-in, channels, messages, permissions, calls and file transfer. No live instance is connected yet. Preserve previous simulator in VERTEX archive/messenger-v1.3.0. Do not claim production readiness until tested.

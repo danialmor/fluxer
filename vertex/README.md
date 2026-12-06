@@ -3,7 +3,7 @@
 An independent VERTEX-branded deployment of Fluxer. Upstream source and license remain intact.
 
 ## Central branding
-The repository root `vertex-brand.json` contains the display name, accent color and single logo path. Replace `vertex/branding/logo.png` to update all supported runtime logo slots. The supplied yellow inverted triangle is a provisional mark, not an approved final logo. The script uses upstream's existing branding API through rexctl; it does not rewrite source files.
+The repository root `vertex-brand.json` contains the display name and single logo path. Replace `vertex/branding/logo.png` to update all supported runtime logo slots. The supplied yellow inverted triangle is a provisional mark, not an approved final logo. The script uses upstream's existing branding API through rexctl; it does not rewrite source files.
 
 ## Deployment
 For a new Linux Docker host (Docker 24+, Compose, Python 3, minimum 2 cores and 2 GB RAM, 4 GB recommended for busy instances):
